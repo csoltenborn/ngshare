@@ -1,5 +1,5 @@
-Intalling in a Regular JupyterHub Environment as a Managed Service
-==================================================================
+Installing in a Regular JupyterHub Environment as a Managed Service
+===================================================================
 
 This guide assumes you already know how to set up a JupyterHub environment. You should also be familiar with `adding JupyterHub-managed services <https://jupyterhub.readthedocs.io/en/stable/reference/services.html#hub-managed-services>`_ into ``jupyterhub_config.py``.
 
@@ -30,17 +30,34 @@ You may want to check the `list of command line arguments <cmdline.html>`_ for f
 
 After you restart JupyterHub, you can verify the service is working as intended by logging into JupyterHub, clicking "Control Panel", then "Services -> ngshare". If you see the ``ngshare`` welcome page, you may proceed.
 
+Environment variables
+~~~~~~~~~~~~~~~~~~~~~
+
+Like other Services and JupyterHub itself ngshare support some configuration via the environment.
+
+The following configuration might be necessary in case the JupyterHub is running behind a reverse proxy.
+``JUPYTERHUB_SERVICE_REDIRECT_URL`` is the URL that ``ngshare`` calls after the oauth authentication with the hub. For example: ``/my_hub_proxy_prefix/services/ngshare/```. The default values is ``/services/ngshare/```.
+
+Example for hub-managed-services:
+.. code:: python
+
+    c.JupyterHub.services.append(
+        {
+            'name': 'ngshare',
+            'url': 'http://127.0.0.1:10101',
+            'command': ['python3', '-m', 'ngshare', '--admins', 'admin,admin2'],
+            'environment': { 'JUPYTERHUB_SERVICE_REDIRECT_URL': '/my_hub_proxy_prefix/services/ngshare/'}
+        }
+    )
+
 Installing ngshare_exchange
 ---------------------------
 
-``ngshare_exchange`` can be installed like any other python package. Be sure to install and enable the ``nbgrader`` extension as well:
+``ngshare_exchange`` can be installed like any other python package:
 
 .. code:: bash
 
     python3 -m pip install ngshare_exchange
-    jupyter nbextension install --symlink --sys-prefix --py nbgrader
-    jupyter nbextension enable --sys-prefix --py nbgrader
-    jupyter serverextension enable --sys-prefix --py nbgrader
 
 Finally, you need to configure nbgrader to use ngshare_exchange. This can be done by adding the following to nbgrader's global config file, ``/etc/jupyter/nbgrader_config.py``:
 

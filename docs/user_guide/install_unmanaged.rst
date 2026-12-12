@@ -1,4 +1,4 @@
-Intalling as an Unmanaged Service
+Installing as an Unmanaged Service
 =================================
 
 **WARNING:** This is for advanced configurations only. Unless you wish to run ``ngshare`` in a different environment than the hub, or have very specific proxying setups, you should not be using this guide.
@@ -19,6 +19,11 @@ Mocking Required Environment Variables
 ``JUPYTERHUB_SERVICE_PREFIX`` is the prefix under which ``ngshare`` operates, with a leading and trailing slash. JupyterHub will proxy requests from ``/services/your-service-name/``, so this is usually ``/services/ngshare/`` if the service name is ``ngshare``.
 
 ``JUPYTERHUB_SERVICE_URL`` is the URL that ``ngshare`` should be accessible on. For example, if ``ngshare`` has IP ``10.1.2.3`` and you want ``ngshare`` to listen on port 1234, this should be ``http://10.1.2.3:1234``. Changing this will affect ``ngshare``'s port.
+
+Additional Environment Variables for ngshare
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+The following variable might be necessary in case the JupyterHub is running behind a reverse proxy.
+``JUPYTERHUB_SERVICE_REDIRECT_URL`` is the URL that ``ngshare`` calls after the OAuth authentication with the hub. For example: ``/my_hub_proxy_prefix/services/ngshare/```. The default values is ``/services/ngshare/```.
 
 Running ``ngshare``
 ^^^^^^^^^^^^^^^^^^^

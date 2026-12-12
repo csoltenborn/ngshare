@@ -104,7 +104,11 @@ class JupyterHubLoginHandler(RequestHandler):
             token = await self.token_for_code(code)
             # login successful, set cookie and redirect back to home
             self.set_secure_cookie('ngshare-oauth-token', token)
-            self.redirect('/services/ngshare/')
+            self.redirect(
+                os.environ.get(
+                    "JUPYTERHUB_SERVICE_REDIRECT_URL", '/services/ngshare/'
+                )
+            )
         else:
             # we are the login handler,
             # begin oauth process which will come back later with an
@@ -803,6 +807,7 @@ class DownloadReleaseAssignment(MyRequestHandler):
         assignment = Assignment(assignment_id, course)
         files = self.get_argument('files', None)
         self.json_files_unpack(files, assignment.files)
+        self.db.add(assignment)
         self.db.commit()
         self.json_success()
 
@@ -874,6 +879,7 @@ class SubmitAssignment(MyRequestHandler):
         submission = Submission(self.user, assignment)
         files = self.get_body_argument('files', None)
         self.json_files_unpack(files, submission.files)
+        self.db.add(submission)
         self.db.commit()
         self.json_success(timestamp=self.strftime(submission.timestamp))
 

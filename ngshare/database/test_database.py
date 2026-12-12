@@ -10,6 +10,7 @@ from collections import defaultdict
 
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
+from sqlalchemy.sql import text
 
 Session = None
 test_storage = None
@@ -31,7 +32,7 @@ def clear_db(db, storage_path):
         'submission_files_assoc_table',
         'feedback_files_assoc_table',
     ]:
-        db.execute('DELETE FROM %s' % table_name)
+        db.execute(text('DELETE FROM %s' % table_name))
     db.commit()
     if storage_path is not None:
         shutil.rmtree(storage_path, ignore_errors=True)
@@ -53,6 +54,10 @@ def init_db(db, storage_path):
     ua = User('abigail')
     ul = User('lawrence')
     ue = User('eric')
+    db.add(uk)
+    db.add(ua)
+    db.add(ul)
+    db.add(ue)
     course1 = Course('course1', [uk])
     course2 = Course('course2', [ua])
     db.add(course1)
@@ -131,6 +136,8 @@ def test_legacy():
     assignment = Assignment("ps1", course)
     submission = Submission(student, assignment)
     db.add(course)
+    db.add(assignment)
+    db.add(submission)
     db.commit()
     print(submission)
 

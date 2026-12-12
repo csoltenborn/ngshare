@@ -37,9 +37,9 @@ setuptools.setup(
         "License :: OSI Approved :: BSD License",
         "Operating System :: POSIX :: Linux",
     ],
-    python_requires='>=3.6',
+    python_requires='>=3.8',
     install_requires=[
-        'SQLAlchemy>=1.3.12',
+        'SQLAlchemy>=1.4.0',
         'alembic>=1.3.2',
         'tornado>=6.0.3',
         'jupyterhub>=1.1.0',
